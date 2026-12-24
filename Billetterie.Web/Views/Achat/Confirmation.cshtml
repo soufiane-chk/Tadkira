@@ -1,0 +1,30 @@
+@model Commande
+@{
+    ViewData["Title"] = "Commande confirmée";
+    var ev = Model.Billets.First().TypeBillet!.Evenement!;
+}
+<div class="container mt-5" style="max-width:820px">
+    <div class="text-center mb-4">
+        <div class="d-inline-grid rounded-circle mb-3" style="width:80px;height:80px;place-items:center;background:#D1FAE5">
+            <i class="bi bi-check-lg text-success" style="font-size:3rem"></i>
+        </div>
+        <h1 class="titre-page h2">Merci, c'est réservé !</h1>
+        <p class="text-muted">Commande <strong class="code-billet">@Model.Reference</strong> — @Model.Billets.Count billet(s) pour <strong>@ev.Titre</strong>.<br />
+        Un email de confirmation avec vos billets PDF vient de vous être envoyé.</p>
+        <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <a asp-controller="MesBillets" asp-action="PdfCommande" asp-route-id="@Model.Id" class="btn btn-accent"><i class="bi bi-file-earmark-pdf"></i> Télécharger les billets (PDF)</a>
+            @if (ViewBag.EmailId is int emailId)
+            {
+                <a asp-controller="Emails" asp-action="Details" asp-route-id="@emailId" class="btn btn-outline-primary"><i class="bi bi-envelope-open"></i> Voir l'email</a>
+            }
+            <a asp-controller="MesBillets" asp-action="Index" class="btn btn-outline-secondary">Mes billets</a>
+        </div>
+    </div>
+
+    <div class="d-grid gap-3">
+        @foreach (var b in Model.Billets)
+        {
+            <partial name="_Billet" model="b" />
+        }
+    </div>
+</div>

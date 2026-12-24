@@ -1,0 +1,27 @@
+@model ProfilVM
+@{ ViewData["Title"] = "Mon profil"; }
+<div class="container">
+    <div class="auth-carte panneau shadow-sm">
+        <h1 class="h3 titre-page mb-4">Mon profil</h1>
+        <form asp-action="Profil" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="mb-3">
+                <label class="form-label">Email du compte</label>
+                <input class="form-control" value="@ViewBag.Email" readonly />
+            </div>
+            <div class="mb-3">
+                <label asp-for="NomComplet" class="form-label"></label>
+                <input asp-for="NomComplet" class="form-control" autocomplete="name" />
+                <span asp-validation-for="NomComplet" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Telephone" class="form-label"></label>
+                <input asp-for="Telephone" class="form-control" autocomplete="tel" />
+                <span asp-validation-for="Telephone" class="text-danger small"></span>
+            </div>
+            <button class="btn btn-primary w-100">Enregistrer le profil</button>
+        </form>
+        <a asp-action="MotDePasse" class="btn btn-outline-secondary w-100 mt-3">Changer mon mot de passe</a>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

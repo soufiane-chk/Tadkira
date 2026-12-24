@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Tadkira</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    @{
+        var connecte = User.Identity?.IsAuthenticated == true;
+        var estAdmin = User.IsInRole(Roles.Admin);
+        var estOrga = User.IsInRole(Roles.Organisateur) || estAdmin;
+        var controleur = ViewContext.RouteData.Values["controller"]?.ToString();
+        string Actif(string c) => controleur == c ? "active" : "";
+    }
+    <nav class="navbar navbar-expand-lg navbar-light nav-tadkira sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-ticket-perforated-fill"></i><span>Tadkira</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link @Actif("Evenements")" asp-controller="Evenements" asp-action="Index"><i class="bi bi-calendar-event"></i> Événements</a></li>
+                    @if (estOrga)
+                    {
+                        <li class="nav-item"><a class="nav-link @Actif("TableauDeBord")" asp-controller="TableauDeBord" asp-action="Index"><i class="bi bi-graph-up"></i> Tableau de bord</a></li>
+                        <li class="nav-item"><a class="nav-link @Actif("Gestion")" asp-controller="Gestion" asp-action="Index"><i class="bi bi-kanban"></i> Mes événements</a></li>
+                        <li class="nav-item"><a class="nav-link @Actif("Scan")" asp-controller="Scan" asp-action="Index"><i class="bi bi-qr-code-scan"></i> Scanner</a></li>
+                    }
+                    @if (estAdmin)
+                    {
+                        <li class="nav-item"><a class="nav-link @Actif("Admin")" asp-controller="Admin" asp-action="Utilisateurs"><i class="bi bi-people"></i> Utilisateurs</a></li>
+                    }
+                </ul>
+                <ul class="navbar-nav">
+                    @if (connecte)
+                    {
+                        <li class="nav-item"><a class="nav-link @Actif("MesBillets")" asp-controller="MesBillets" asp-action="Index"><i class="bi bi-ticket-detailed"></i> Mes billets</a></li>
+                        <li class="nav-item"><a class="nav-link @Actif("Emails")" asp-controller="Emails" asp-action="Index">@await Component.InvokeAsync("BoiteMail")</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i> @User.Identity!.Name</a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><span class="dropdown-item-text small text-muted">
+                                    Rôle : @(estAdmin ? "Admin" : User.IsInRole(Roles.Organisateur) ? "Organisateur" : "Participant")
+                                </span></li>
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="Profil"><i class="bi bi-person"></i> Mon profil</a></li>
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="MotDePasse"><i class="bi bi-key"></i> Modifier le mot de passe</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li>
+                                    <form asp-controller="Account" asp-action="Deconnexion" method="post">
+                                        <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right"></i> Déconnexion</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Connexion">Connexion</a></li>
+                        <li class="nav-item d-flex align-items-center"><a class="btn btn-primary btn-sm ms-lg-2 my-2 my-lg-0" asp-controller="Account" asp-action="Inscription">Créer un compte</a></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pb-5">
+        @if (TempData["Succes"] is string succes)
+        {
+            <div class="container mt-3">
+                <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                    <i class="bi bi-check-circle-fill me-1"></i> @succes
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </div>
+        }
+        @if (TempData["Erreur"] is string erreur)
+        {
+            <div class="container mt-3">
+                <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i> @erreur
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="footer-tadkira">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <div class="titre-pied">Découvrir</div>
+                    <ul class="list-unstyled mb-0">
+                        <li><a asp-controller="Evenements" asp-action="Index">Tous les événements</a></li>
+                        <li><a asp-controller="Evenements" asp-action="Index" asp-route-categorie="Concert">Concerts</a></li>
+                        <li><a asp-controller="Evenements" asp-action="Index" asp-route-categorie="Conference">Conférences</a></li>
+                        <li><a asp-controller="Evenements" asp-action="Index" asp-route-categorie="Sport">Sport</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="titre-pied">Votre compte</div>
+                    <ul class="list-unstyled mb-0">
+                        <li><a asp-controller="MesBillets" asp-action="Index">Mes billets</a></li>
+                        <li><a asp-controller="Emails" asp-action="Index">Ma boîte mail</a></li>
+                        <li><a asp-controller="Account" asp-action="Inscription">Créer un compte</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="titre-pied">Organisateurs</div>
+                    <ul class="list-unstyled mb-0">
+                        <li><a asp-controller="Gestion" asp-action="Creer">Publier un événement</a></li>
+                        <li><a asp-controller="Scan" asp-action="Index">Scanner les billets</a></li>
+                        <li><a asp-controller="TableauDeBord" asp-action="Index">Suivre les ventes</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="titre-pied">Paiement</div>
+                    <p class="mb-0">Paiement simulé : aucune transaction réelle n'est effectuée sur ce site.</p>
+                </div>
+            </div>
+            <div class="bas d-flex flex-wrap justify-content-between gap-2">
+                <span>Tadkira · Projet .NET · ASP.NET Core MVC · @DateTime.Now.Year</span>
+                <span>Maroc</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,30 @@
+@model TypeBilletFormVM
+@* Les champs sont nommés "NouveauType.xxx" pour correspondre au [Bind(Prefix)] du contrôleur. *@
+@{
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+}
+<input type="hidden" name="NouveauType.EvenementId" value="@Model.EvenementId" />
+<div class="row g-2 mb-2">
+    <div class="col-7">
+        <label class="form-label small mb-1">Nom</label>
+        <input name="NouveauType.Nom" value="@Model.Nom" class="form-control" placeholder="Standard, VIP, Étudiant…" required maxlength="60" />
+    </div>
+    <div class="col-5">
+        <label class="form-label small mb-1">Prix (MAD)</label>
+        <input name="NouveauType.Prix" value="@Model.Prix.ToString("0.##", inv)" type="number" min="0" step="0.01" class="form-control" required />
+    </div>
+</div>
+<div class="row g-2 mb-2">
+    <div class="col-6">
+        <label class="form-label small mb-1">Nombre de places</label>
+        <input name="NouveauType.Quota" value="@Model.Quota" type="number" min="1" class="form-control" required />
+    </div>
+    <div class="col-6">
+        <label class="form-label small mb-1">Max. par commande</label>
+        <input name="NouveauType.MaxParCommande" value="@Model.MaxParCommande" type="number" min="1" max="20" class="form-control" required />
+    </div>
+</div>
+<div class="mb-3">
+    <label class="form-label small mb-1">Description (facultatif)</label>
+    <input name="NouveauType.Description" value="@Model.Description" class="form-control" maxlength="300" placeholder="Ex. : accès à l'espace VIP + boisson" />
+</div>

@@ -1,0 +1,121 @@
+@model DetailsEvenementVM
+@{
+    var ev = Model.Evenement;
+    ViewData["Title"] = ev.Titre;
+    var enVente = ev.EstPublie && !ev.EstPasse && Model.Types.Any(t => t.Restantes > 0);
+}
+<section class="banniere-evenement cat-@ev.Categorie.ToString().ToLower()">
+    <img src="@CarteHelper.Affiche(ev)" alt="" class="affiche-evenement" fetchpriority="high" />
+    <div class="container">
+        <a asp-action="Index" class="retour">‹ Tous les événements</a>
+        <div class="mt-2">
+            <span class="badge">@ev.Categorie.NomAffiche()</span>
+            @if (!ev.EstPublie) { <span class="badge bg-warning text-dark">Brouillon (non publié)</span> }
+            @if (ev.EstPasse) { <span class="badge bg-secondary">Terminé</span> }
+        </div>
+        <h1 class="mt-3 mb-2">@ev.Titre</h1>
+        <p class="mb-0 fs-5" style="color:rgba(255,255,255,.85)">@Format.DateLongue(ev.DateDebut) · @ev.Ville</p>
+        <p class="small mt-1 mb-0" style="color:rgba(255,255,255,.65)">Organisé par @ev.Organisateur?.NomComplet</p>
+    </div>
+</section>
+
+<div class="container mt-4">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="panneau mb-4">
+                <div class="info-ligne"><i class="bi bi-calendar-event"></i><div><div class="fw-semibold">@Format.DateLongue(ev.DateDebut)</div><div class="small text-muted">Contrôle d’entrée à partir de @Format.DateCourte(FenetreScan.Ouverture(ev.DateDebut))</div></div></div>
+                <div class="info-ligne mb-0"><i class="bi bi-geo-alt"></i><div><div class="fw-semibold">@ev.Lieu</div><div class="small text-muted">@ev.Ville, Maroc</div></div></div>
+            </div>
+            <div class="panneau">
+                <h2 class="h5 fw-bold">À propos</h2>
+                <p class="mb-0" style="white-space:pre-line">@ev.Description</p>
+            </div>
+            @if (Model.PeutGerer)
+            {
+                <div class="panneau mt-4 d-flex flex-wrap gap-2 align-items-center" >
+                    <span class="fw-semibold me-auto"><i class="bi bi-person-gear"></i> Vous gérez cet événement</span>
+                    <a asp-controller="Gestion" asp-action="Modifier" asp-route-id="@ev.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i> Modifier</a>
+                    <a asp-controller="Gestion" asp-action="Participants" asp-route-id="@ev.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-people"></i> Participants</a>
+                    <a asp-controller="TableauDeBord" asp-action="Index" asp-route-evenementId="@ev.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-graph-up"></i> Statistiques</a>
+                    <a asp-controller="Scan" asp-action="Index" asp-route-evenementId="@ev.Id" class="btn btn-sm btn-primary"><i class="bi bi-qr-code-scan"></i> Scanner</a>
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-5">
+            <div class="panneau panneau-achat shadow-sm">
+                <h2 class="h4 fw-bold mb-3">Choisissez vos billets</h2>
+                @if (Model.Types.Count == 0)
+                {
+                    <p class="text-muted mb-0">Les billets ne sont pas encore en vente.</p>
+                }
+                else
+                {
+                    <form asp-controller="Achat" asp-action="Panier" method="post">
+                        <input type="hidden" name="evenementId" value="@ev.Id" />
+                        @foreach (var t in Model.Types)
+                        {
+                            var max = Math.Min(t.Restantes, t.Type.MaxParCommande);
+                            <div class="ligne-type @(t.Restantes == 0 ? "epuise" : "")">
+                                <div class="d-flex justify-content-between align-items-center gap-2">
+                                    <div>
+                                        <div class="fw-bold">@t.Type.Nom</div>
+                                        <div class="prix">@Format.Prix(t.Type.Prix)</div>
+                                    </div>
+                                    @if (t.Restantes == 0)
+                                    {
+                                        <span class="badge bg-danger">Épuisé</span>
+                                    }
+                                    else if (enVente)
+                                    {
+                                        <div class="selecteur-quantite">
+                                            <button type="button" data-qte="-1" aria-label="Moins">−</button>
+                                            <input type="number" name="quantites[@t.Type.Id]" value="0" min="0" max="@max" data-prix="@t.Type.Prix.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+                                            <button type="button" data-qte="1" aria-label="Plus">+</button>
+                                        </div>
+                                    }
+                                </div>
+                                @if (!string.IsNullOrEmpty(t.Type.Description))
+                                {
+                                    <div class="small text-muted mt-1">@t.Type.Description</div>
+                                }
+                                @if (t.Restantes > 0 && t.Restantes <= 20)
+                                {
+                                    <div class="small text-danger mt-1"><i class="bi bi-fire"></i> Plus que @t.Restantes place(s) !</div>
+                                }
+                            </div>
+                        }
+
+                        @if (enVente)
+                        {
+                            <div class="d-flex justify-content-between align-items-center my-3">
+                                <span class="text-muted"><span id="nb-billets">0</span> billet(s)</span>
+                                <span class="h4 mb-0 fw-bold text-ink" id="total-panier">0 MAD</span>
+                            </div>
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <button id="btn-commander" class="btn btn-primary btn-lg w-100" disabled>Continuer vers le paiement</button>
+                            }
+                            else
+                            {
+                                <a asp-controller="Account" asp-action="Connexion" asp-route-returnUrl="@Url.Action("Details", new { id = ev.Id })" class="btn btn-primary btn-lg w-100">Connectez-vous pour réserver</a>
+                            }
+                        }
+                        else if (ev.EstPasse)
+                        {
+                            <div class="alert alert-secondary mb-0 mt-3">Cet événement est terminé.</div>
+                        }
+                        else if (!ev.EstPublie)
+                        {
+                            <div class="alert alert-warning mb-0 mt-3">Événement non publié : la vente est fermée.</div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-danger mb-0 mt-3">Complet ! Toutes les places ont été vendues.</div>
+                        }
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

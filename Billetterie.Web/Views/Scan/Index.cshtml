@@ -1,0 +1,197 @@
+@model ScanVM
+@{
+    ViewData["Title"] = "Scanner les billets";
+    var selection = Model.Evenements.FirstOrDefault(e => e.Id == Model.EvenementId);
+    var etat = selection == null ? null : FenetreScan.Refus(selection.DateDebut, DateTime.Now);
+}
+<div class="container mt-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <h1 class="titre-page h2 mb-0"><i class="bi bi-qr-code-scan"></i> Contrôle d'entrée</h1>
+        <form method="get">
+            <select name="evenementId" class="form-select" onchange="this.form.submit()" style="min-width:280px">
+                @foreach (var e in Model.Evenements)
+                {
+                    <option value="@e.Id" selected="@(e.Id == Model.EvenementId)">@e.Titre — @e.DateDebut.ToString("dd/MM HH:mm")</option>
+                }
+            </select>
+        </form>
+    </div>
+
+    @if (Model.EvenementId == null)
+    {
+        <div class="vide panneau"><i class="bi bi-calendar-x"></i>Aucun événement récent ou à venir à contrôler.</div>
+    }
+    else
+    {
+        @Html.AntiForgeryToken()
+        @if (selection != null)
+        {
+            <div class="alert @(etat == null ? "alert-success" : "alert-warning") d-flex align-items-start gap-3" role="status">
+                <i class="bi bi-clock fs-4"></i>
+                <div>
+                    <strong>@(etat == "trop_tot" ? "Contrôle pas encore ouvert" : etat == "trop_tard" ? "Contrôle fermé" : "Contrôle ouvert")</strong>
+                    <div>Plage autorisée : du @Format.DateCourte(FenetreScan.Ouverture(selection.DateDebut)) au @Format.DateCourte(FenetreScan.Fermeture(selection.DateDebut)).</div>
+                </div>
+            </div>
+        }
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="panneau">
+                    <div id="lecteur" class="mx-auto"></div>
+                    <div class="d-flex gap-2 justify-content-center mt-3">
+                        <button id="btn-camera" class="btn btn-primary"><i class="bi bi-camera-video"></i> Démarrer la caméra</button>
+                        <button id="btn-stop" class="btn btn-outline-secondary d-none"><i class="bi bi-stop-circle"></i> Arrêter</button>
+                    </div>
+                    <p class="small text-muted text-center mt-2 mb-0">Autorisez l'accès à la caméra, puis présentez le QR code du billet (papier ou téléphone).</p>
+                    <hr />
+                    <label for="code-image" class="form-label fw-semibold"><i class="bi bi-image"></i> Lire le QR code depuis une image</label>
+                    <input id="code-image" type="file" class="form-control" accept="image/png,image/jpeg,image/webp" />
+                    <p class="small text-muted mt-2">Sélectionnez une image ou une capture du billet. Le décodage se fait localement dans le navigateur.</p>
+                    <hr />
+                    <form id="form-manuel" class="d-flex gap-2">
+                        <input id="code-manuel" class="form-control font-monospace text-uppercase" placeholder="Saisie manuelle : TK-XXXX-XXXX-XXXX" autocomplete="off" />
+                        <button class="btn btn-outline-primary text-nowrap">Valider</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div id="resultat" class="resultat-scan attente mb-3" role="status" aria-live="polite">
+                    <div class="grosse-icone"><i class="bi bi-qr-code"></i></div>
+                    <div class="h3 fw-bold mt-2 mb-1" id="res-titre">En attente d'un billet…</div>
+                    <div id="res-detail" class="opacity-75"></div>
+                </div>
+                <div class="panneau mb-3">
+                    <div class="d-flex justify-content-between"><span class="fw-semibold">Entrées</span><span><strong id="compteur">@Model.Scannes</strong> / @Model.Vendus</span></div>
+                    <div class="progress progress-fine mt-2"><div id="barre" class="progress-bar bg-success" style="width:@(Model.Vendus == 0 ? 0 : 100 * Model.Scannes / Model.Vendus)%"></div></div>
+                </div>
+                <div class="panneau">
+                    <h2 class="h6 fw-bold">Derniers scans</h2>
+                    <ul id="historique" class="list-unstyled historique-scan mb-0 small"><li class="text-muted border-0">Aucun scan pour l'instant.</li></ul>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/lib/html5-qrcode/html5-qrcode.min.js"></script>
+    <script>
+        (function () {
+            const evenementId = @(Model.EvenementId ?? 0);
+            const vendus = @Model.Vendus;
+            const urlValider = '@Url.Action("Valider")';
+            const icones = { ok: 'bi-check-circle-fill', deja_utilise: 'bi-x-octagon-fill', annule: 'bi-x-octagon-fill',
+                             inconnu: 'bi-question-circle-fill', interdit: 'bi-slash-circle-fill', autre_evenement: 'bi-exclamation-triangle-fill', trop_tot: 'bi-clock-fill', trop_tard: 'bi-clock-history' };
+            let lecteur = null, cameraActive = false, traitementImage = false, dernierCode = null, dernierInstant = 0, occupe = false;
+
+            function bip(ok) {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const o = ctx.createOscillator(); const g = ctx.createGain();
+                    o.frequency.value = ok ? 880 : 220; o.type = ok ? 'sine' : 'square';
+                    o.connect(g); g.connect(ctx.destination); g.gain.value = .15;
+                    o.start(); o.stop(ctx.currentTime + (ok ? .15 : .4));
+                } catch (e) { }
+            }
+
+            function texte(s) { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; }
+
+            function afficher(r) {
+                const zone = document.getElementById('resultat');
+                zone.className = 'resultat-scan mb-3 ' + r.statut;
+                zone.querySelector('.grosse-icone').innerHTML = '<i class="bi ' + (icones[r.statut] || 'bi-qr-code') + '"></i>';
+                document.getElementById('res-titre').textContent = r.message;
+                document.getElementById('res-detail').innerHTML =
+                    (r.participant ? '<div class="fs-5 fw-semibold">' + texte(r.participant) + '</div>' : '') +
+                    (r.detail ? '<div>' + texte(r.detail) + '</div>' : '') +
+                    (r.code ? '<div class="font-monospace small mt-1">' + texte(r.code) + '</div>' : '');
+
+                if (r.scannes !== null && r.scannes !== undefined) {
+                    document.getElementById('compteur').textContent = r.scannes;
+                    document.getElementById('barre').style.width = (vendus ? 100 * r.scannes / vendus : 0) + '%';
+                }
+                const liste = document.getElementById('historique');
+                if (liste.querySelector('.text-muted.border-0')) liste.innerHTML = '';
+                const li = document.createElement('li');
+                li.className = 'ps-2 py-1 mb-1 ' + (r.statut === 'ok' ? 'ok' : 'erreur');
+                li.innerHTML = '<strong>' + new Date().toLocaleTimeString('fr-FR') + '</strong> · ' + texte(r.message) + (r.participant ? ' — ' + texte(r.participant) : '');
+                liste.prepend(li);
+                while (liste.children.length > 8) liste.lastChild.remove();
+                bip(r.statut === 'ok');
+            }
+
+            async function valider(code) {
+                code = (code || '').trim().toUpperCase();
+                if (!code || occupe) return;
+                // Évite de traiter 10 fois le même QR code tant qu'il reste devant la caméra
+                if (code === dernierCode && Date.now() - dernierInstant < 3000) return;
+                dernierCode = code; dernierInstant = Date.now(); occupe = true;
+                try {
+                    const corps = new URLSearchParams({ code: code, evenementId: evenementId,
+                        __RequestVerificationToken: document.querySelector('input[name=__RequestVerificationToken]').value });
+                    const rep = await fetch(urlValider, { method: 'POST', body: corps });
+                    if (!rep.ok) throw new Error(rep.status);
+                    afficher(await rep.json());
+                } catch (e) {
+                    afficher({ statut: 'inconnu', message: 'Erreur de connexion', detail: 'Réessayez.' });
+                } finally { occupe = false; }
+            }
+
+            const btnCam = document.getElementById('btn-camera');
+            const btnStop = document.getElementById('btn-stop');
+            if (!btnCam) return;
+
+            const image = document.getElementById('code-image');
+            btnCam.addEventListener('click', async function () {
+                if (traitementImage || cameraActive) return;
+                btnCam.disabled = true; image.disabled = true;
+                try {
+                    lecteur = lecteur || new Html5Qrcode('lecteur');
+                    await lecteur.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 230, height: 230 } },
+                        texteDecode => valider(texteDecode), () => { });
+                    cameraActive = true;
+                    btnCam.classList.add('d-none'); btnStop.classList.remove('d-none');
+                } catch (e) {
+                    afficher({ statut: 'inconnu', message: 'Caméra indisponible', detail: "Vérifiez l'autorisation d'accès à la caméra (l'application doit être ouverte en https ou sur localhost)." });
+                } finally { btnCam.disabled = false; image.disabled = cameraActive; }
+            });
+            btnStop.addEventListener('click', async function () {
+                btnStop.disabled = true;
+                try {
+                    if (lecteur && cameraActive) await lecteur.stop();
+                    cameraActive = false;
+                    btnCam.classList.remove('d-none'); btnStop.classList.add('d-none');
+                    image.disabled = false;
+                } catch (e) {
+                    afficher({ statut: 'inconnu', message: 'Arrêt impossible', detail: 'Réessayez ou rechargez la page.' });
+                } finally { btnStop.disabled = false; }
+            });
+            image.addEventListener('change', async function () {
+                const fichier = image.files[0];
+                if (!fichier || cameraActive || traitementImage || occupe) { image.value = ''; return; }
+                if (fichier.size > 10 * 1024 * 1024) {
+                    afficher({ statut: 'inconnu', message: 'Image trop volumineuse', detail: 'Maximum 10 Mo.' });
+                    image.value = ''; return;
+                }
+                traitementImage = true; btnCam.disabled = true; image.disabled = true;
+                try {
+                    lecteur = lecteur || new Html5Qrcode('lecteur');
+                    const code = await lecteur.scanFile(fichier, true);
+                    dernierCode = null;
+                    await valider(code);
+                } catch (e) {
+                    afficher({ statut: 'inconnu', message: 'QR code illisible', detail: 'Choisissez une image nette contenant le QR code complet.' });
+                } finally {
+                    traitementImage = false; btnCam.disabled = false; image.disabled = false; image.value = '';
+                }
+            });
+            document.getElementById('form-manuel').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (traitementImage || occupe) return;
+                dernierCode = null;
+                valider(document.getElementById('code-manuel').value);
+                document.getElementById('code-manuel').value = '';
+            });
+        })();
+    </script>
+}

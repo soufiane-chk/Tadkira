@@ -1,0 +1,70 @@
+@model List<LigneMesEvenementsVM>
+@{
+    ViewData["Title"] = "Mes événements";
+    bool estAdmin = User.IsInRole(Roles.Admin);
+}
+<div class="container mt-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h1 class="titre-page h2 mb-0">@(estAdmin ? "Tous les événements" : "Mes événements")</h1>
+        <a asp-action="Creer" class="btn btn-accent"><i class="bi bi-plus-lg"></i> Nouvel événement</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="vide panneau"><i class="bi bi-calendar-plus"></i>Vous n'avez pas encore créé d'événement.<br /><a asp-action="Creer" class="btn btn-primary mt-3">Créer mon premier événement</a></div>
+    }
+    else
+    {
+        <div class="panneau p-0 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover table-tadkira align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-3">Événement</th>
+                            <th>Date</th>
+                            <th>Statut</th>
+                            <th style="min-width:150px">Billets vendus</th>
+                            <th class="text-end">Recettes</th>
+                            <th class="text-end pe-3">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var l in Model)
+                        {
+                            var ev = l.Evenement;
+                            var pct = l.Capacite == 0 ? 0 : 100.0 * l.Vendus / l.Capacite;
+                            <tr>
+                                <td class="ps-3">
+                                    <a asp-controller="Evenements" asp-action="Details" asp-route-id="@ev.Id" class="fw-semibold text-decoration-none text-ink">@ev.Titre</a>
+                                    <div class="small text-muted">@ev.Categorie.NomAffiche() · @ev.Ville @(estAdmin ? " · " + ev.Organisateur?.NomComplet : "")</div>
+                                </td>
+                                <td class="small text-nowrap">@Format.DateCourte(ev.DateDebut)</td>
+                                <td>
+                                    @if (!ev.EstPublie) { <span class="badge bg-warning text-dark">Brouillon</span> }
+                                    else if (ev.EstPasse) { <span class="badge bg-secondary">Terminé</span> }
+                                    else if (l.Capacite == 0) { <span class="badge bg-info text-dark">Sans billets</span> }
+                                    else { <span class="badge bg-success">En vente</span> }
+                                </td>
+                                <td>
+                                    <div class="small">@l.Vendus / @l.Capacite @(ev.EstPasse ? $"· {l.Scannes} entrées" : "")</div>
+                                    <div class="progress progress-fine"><div class="progress-bar" style="width:@pct.ToString("0", System.Globalization.CultureInfo.InvariantCulture)%"></div></div>
+                                </td>
+                                <td class="text-end fw-semibold text-nowrap">@Format.Montant(l.Recettes)</td>
+                                <td class="text-end pe-3 text-nowrap">
+                                    <a asp-action="Modifier" asp-route-id="@ev.Id" class="btn btn-sm btn-outline-primary" title="Modifier"><i class="bi bi-pencil"></i></a>
+                                    <a asp-action="Participants" asp-route-id="@ev.Id" class="btn btn-sm btn-outline-secondary" title="Participants"><i class="bi bi-people"></i></a>
+                                    <a asp-controller="TableauDeBord" asp-action="Index" asp-route-evenementId="@ev.Id" class="btn btn-sm btn-outline-secondary" title="Statistiques"><i class="bi bi-graph-up"></i></a>
+                                    <a asp-controller="Scan" asp-action="Index" asp-route-evenementId="@ev.Id" class="btn btn-sm btn-outline-secondary" title="Scanner"><i class="bi bi-qr-code-scan"></i></a>
+                                    <form asp-action="Supprimer" asp-route-id="@ev.Id" method="post" class="d-inline"
+                                          data-confirmer="Supprimer « @ev.Titre » ? (S'il y a déjà des ventes, il sera seulement dépublié.)">
+                                        <button class="btn btn-sm btn-outline-danger" title="Supprimer"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

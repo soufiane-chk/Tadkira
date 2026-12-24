@@ -1,0 +1,45 @@
+@model Commande
+@{
+    var ev = Model.Billets.First().TypeBillet!.Evenement!;
+    var annulable = Model.Statut == StatutCommande.Payee
+                    && ev.DateDebut - DateTime.Now >= CommandeService.DelaiAnnulation
+                    && Model.Billets.All(b => b.Statut == StatutBillet.Valide);
+}
+<div class="panneau mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+        <div>
+            <div class="small text-muted">Commande <span class="code-billet">@Model.Reference</span> · @Format.DateCourte(Model.DateCommande)</div>
+            <a asp-controller="Evenements" asp-action="Details" asp-route-id="@ev.Id" class="h5 fw-bold text-decoration-none text-ink">@ev.Titre</a>
+            <div class="small text-muted">@Format.DateLongue(ev.DateDebut) · @ev.Ville</div>
+        </div>
+        <div class="text-end">
+            <div class="fw-bold fs-5">@Format.Montant(Model.MontantTotal)</div>
+            @if (Model.Statut == StatutCommande.Annulee)
+            {
+                <span class="badge bg-danger">Annulée — remboursée</span>
+            }
+            else
+            {
+                <span class="badge bg-success">Payée</span>
+            }
+        </div>
+    </div>
+    <div class="d-grid gap-3">
+        @foreach (var b in Model.Billets)
+        {
+            <partial name="_Billet" model="b" />
+        }
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        @if (Model.Statut == StatutCommande.Payee)
+        {
+            <a asp-action="PdfCommande" asp-route-id="@Model.Id" class="btn btn-sm btn-accent"><i class="bi bi-file-earmark-pdf"></i> Tous les billets en PDF</a>
+        }
+        @if (annulable)
+        {
+            <form asp-action="Annuler" asp-route-id="@Model.Id" method="post" data-confirmer="Annuler cette commande ? Les billets ne seront plus valables et vous serez remboursé.">
+                <button class="btn btn-sm btn-outline-danger"><i class="bi bi-x-circle"></i> Annuler la commande</button>
+            </form>
+        }
+    </div>
+</div>

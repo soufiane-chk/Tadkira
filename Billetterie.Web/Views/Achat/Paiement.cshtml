@@ -1,0 +1,105 @@
+@model PaiementVM
+@{
+    ViewData["Title"] = "Paiement";
+    var ev = Model.Evenement!;
+}
+<div class="container mt-4">
+    <a asp-controller="Evenements" asp-action="Details" asp-route-id="@ev.Id" class="small text-decoration-none"><i class="bi bi-arrow-left"></i> Modifier ma sélection</a>
+    <h1 class="titre-page h2 mt-2 mb-4">Paiement</h1>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <form asp-action="Payer" method="post" class="panneau" id="form-paiement">
+                <input type="hidden" asp-for="EvenementId" />
+                @foreach (var l in Model.Lignes)
+                {
+                    <input type="hidden" name="Quantites[@l.TypeBilletId]" value="@l.Quantite" />
+                }
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                <div class="alert alert-info small d-flex gap-2">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <div><strong>Paiement simulé</strong> — projet étudiant : aucune vraie transaction. Saisissez n'importe quel numéro de 16 chiffres, par exemple <code>4242 4242 4242 4242</code>.</div>
+                </div>
+
+                <div class="d-flex justify-content-center my-4">
+                    <div class="carte-bancaire w-100">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="puce-sim"></div><span class="fw-bold fst-italic">CARTE TEST</span>
+                        </div>
+                        <div class="numero" id="apercu-numero">•••• •••• •••• ••••</div>
+                        <div class="d-flex justify-content-between small text-uppercase">
+                            <span id="apercu-nom">@(string.IsNullOrEmpty(Model.NomParticipant) ? "NOM" : Model.NomParticipant.ToUpper())</span>
+                            <span id="apercu-expiration">MM/AA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NomParticipant" class="form-label"></label>
+                    <input asp-for="NomParticipant" class="form-control" />
+                    <span asp-validation-for="NomParticipant" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="NumeroCarte" class="form-label"></label>
+                    <input asp-for="NumeroCarte" class="form-control font-monospace" inputmode="numeric" placeholder="4242 4242 4242 4242" autocomplete="off" />
+                    <span asp-validation-for="NumeroCarte" class="text-danger small"></span>
+                </div>
+                <div class="row g-2 mb-4">
+                    <div class="col-6">
+                        <label asp-for="Expiration" class="form-label">Expiration</label>
+                        <input asp-for="Expiration" class="form-control" placeholder="MM/AA" inputmode="numeric" autocomplete="off" />
+                        <span asp-validation-for="Expiration" class="text-danger small"></span>
+                    </div>
+                    <div class="col-6">
+                        <label asp-for="Cvc" class="form-label">CVC</label>
+                        <input asp-for="Cvc" class="form-control" placeholder="123" inputmode="numeric" maxlength="3" autocomplete="off" />
+                        <span asp-validation-for="Cvc" class="text-danger small"></span>
+                    </div>
+                </div>
+                <button class="btn btn-accent btn-lg w-100" id="btn-payer">
+                    <i class="bi bi-lock-fill"></i> Payer @(Model.Total == 0 ? "(gratuit)" : Format.Montant(Model.Total))
+                </button>
+            </form>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="panneau panneau-achat">
+                <h2 class="h5 fw-bold">Récapitulatif</h2>
+                <div class="fw-semibold">@ev.Titre</div>
+                <div class="small text-muted mb-3">@Format.DateLongue(ev.DateDebut) · @ev.Lieu, @ev.Ville</div>
+                <table class="table table-sm align-middle mb-0">
+                    <tbody>
+                        @foreach (var l in Model.Lignes)
+                        {
+                            <tr>
+                                <td>@l.Quantite × @l.Nom</td>
+                                <td class="text-end">@Format.Prix(l.SousTotal)</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="fw-bold fs-5">
+                            <td>Total</td>
+                            <td class="text-end text-ink">@Format.Montant(Model.Total)</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <p class="small text-muted mt-3 mb-0"><i class="bi bi-envelope"></i> Vos billets PDF seront envoyés à <strong>@User.Identity?.Name</strong>.</p>
+                <p class="small text-muted mb-0"><i class="bi bi-arrow-counterclockwise"></i> Annulation gratuite jusqu'à 48 h avant l'événement.</p>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Évite un double paiement en cas de double-clic
+        document.getElementById('form-paiement').addEventListener('submit', function () {
+            if ($(this).valid && !$(this).valid()) return;
+            const b = document.getElementById('btn-payer');
+            b.disabled = true;
+            b.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Paiement en cours…';
+        });
+    </script>
+}

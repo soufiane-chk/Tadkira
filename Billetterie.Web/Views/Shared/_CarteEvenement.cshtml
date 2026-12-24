@@ -1,0 +1,25 @@
+@model EvenementCarteVM
+@{
+    var ev = Model.Evenement;
+    string? mention = Model.Complet ? "Complet"
+        : ev.EstPasse ? "Terminé"
+        : Model.PlacesTotales > 0 && Model.PlacesRestantes <= Model.PlacesTotales * 0.15 ? "Dernières places"
+        : null;
+}
+<div class="col">
+    <a asp-controller="Evenements" asp-action="Details" asp-route-id="@ev.Id" class="carte-evenement card h-100">
+        <div class="carte-visuel cat-@ev.Categorie.ToString().ToLower()">
+            <img src="@CarteHelper.Affiche(ev)" alt="" class="affiche-evenement" loading="lazy" />
+        </div>
+        <div class="card-body">
+            <div class="categorie @(Model.Complet ? "complet" : "")">@(mention ?? ev.Categorie.NomAffiche())</div>
+            <h3 class="card-title mb-2">@ev.Titre</h3>
+            <p class="meta">@Format.DateLongue(ev.DateDebut)</p>
+            <p class="meta">@ev.Lieu, @ev.Ville</p>
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="prix">@(Model.PrixMin.HasValue ? (Model.PrixMin == 0 ? "Gratuit" : "À partir de " + Format.Prix(Model.PrixMin.Value)) : "Bientôt en vente")</span>
+            <span class="lien-chevron small">@(ev.EstPasse ? "Voir les détails" : "Réserver")</span>
+        </div>
+    </a>
+</div>

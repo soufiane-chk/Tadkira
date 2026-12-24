@@ -1,0 +1,54 @@
+@model List<LigneUtilisateurVM>
+@{
+    ViewData["Title"] = "Utilisateurs";
+    string? roleFiltre = ViewBag.Role;
+}
+<div class="container mt-4">
+    <h1 class="titre-page h2 mb-3"><i class="bi bi-people"></i> Utilisateurs</h1>
+
+    <form method="get" class="d-flex flex-wrap gap-2 mb-3">
+        <input name="recherche" value="@ViewBag.Recherche" class="form-control" style="max-width:320px" placeholder="Nom ou email…" />
+        <select name="role" class="form-select" style="max-width:200px" onchange="this.form.submit()">
+            <option value="">Tous les rôles</option>
+            @foreach (var r in Roles.Tous)
+            {
+                <option value="@r" selected="@(r == roleFiltre)">@r</option>
+            }
+        </select>
+        <button class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+    </form>
+
+    <div class="panneau p-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover table-tadkira align-middle mb-0">
+                <thead class="table-light"><tr><th class="ps-3">Utilisateur</th><th>Inscrit le</th><th>Activité</th><th>Rôle</th></tr></thead>
+                <tbody>
+                    @foreach (var l in Model)
+                    {
+                        var u = l.Utilisateur;
+                        <tr>
+                            <td class="ps-3"><div class="fw-semibold">@u.NomComplet</div><div class="small text-muted">@u.Email</div></td>
+                            <td class="small">@u.DateInscription.ToString("dd/MM/yyyy")</td>
+                            <td class="small">
+                                @if (l.NbEvenements > 0) { <div>@l.NbEvenements événement(s)</div> }
+                                @if (l.NbCommandes > 0) { <div>@l.NbCommandes commande(s)</div> }
+                            </td>
+                            <td>
+                                <form asp-action="ChangerRole" method="post" class="d-flex gap-1" style="max-width:230px">
+                                    <input type="hidden" name="id" value="@u.Id" />
+                                    <select name="role" class="form-select form-select-sm" onchange="this.form.submit()">
+                                        @foreach (var r in Roles.Tous)
+                                        {
+                                            <option value="@r" selected="@(r == l.Role)">@r</option>
+                                        }
+                                    </select>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <p class="small text-muted mt-2">Changer le rôle prend effet à la prochaine connexion de l'utilisateur.</p>
+</div>

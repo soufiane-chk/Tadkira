@@ -1,0 +1,35 @@
+@model List<EmailSimule>
+@{
+    ViewData["Title"] = "Ma boîte mail";
+    bool tous = ViewBag.Tous == true;
+}
+<div class="container mt-4" style="max-width:900px">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+        <h1 class="titre-page h2 mb-0"><i class="bi bi-envelope"></i> @(tous ? "Tous les emails envoyés" : "Ma boîte mail")</h1>
+        @if (User.IsInRole(Roles.Admin))
+        {
+            <a asp-action="Index" asp-route-tous="@(!tous)" class="btn btn-sm btn-outline-secondary">@(tous ? "Ma boîte uniquement" : "Voir tous les emails (admin)")</a>
+        }
+    </div>
+    <p class="text-muted small mb-4"><i class="bi bi-info-circle"></i> Envoi d'emails simulé : les messages envoyés par l'application sont enregistrés en base et s'affichent ici, au lieu d'être réellement envoyés.</p>
+
+    @if (Model.Count == 0)
+    {
+        <div class="vide panneau"><i class="bi bi-inbox"></i>Aucun email pour le moment.</div>
+    }
+    else
+    {
+        <div class="list-group liste-mails shadow-sm">
+            @foreach (var m in Model)
+            {
+                <a asp-action="Details" asp-route-id="@m.Id" class="list-group-item list-group-item-action mail @(m.EstLu ? "" : "non-lu")">
+                    <div class="d-flex justify-content-between gap-3">
+                        <span class="text-truncate">@(m.CommandeId.HasValue ? "📎 " : "")@m.Sujet</span>
+                        <small class="text-muted text-nowrap">@Format.DateCourte(m.DateEnvoi)</small>
+                    </div>
+                    <small class="text-muted fw-normal">De : billets@tadkira.ma @if (tous) { <span>· À : @m.Destinataire</span> }</small>
+                </a>
+            }
+        </div>
+    }
+</div>

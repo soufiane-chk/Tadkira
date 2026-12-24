@@ -1,0 +1,36 @@
+@model Billet
+@{
+    ViewData["Title"] = "Billet " + Model.Code;
+    var ev = Model.TypeBillet!.Evenement!;
+}
+<div class="container mt-4 text-center" style="max-width:560px">
+    <a asp-action="Index" class="small text-decoration-none d-block text-start mb-3"><i class="bi bi-arrow-left"></i> Mes billets</a>
+    <div class="panneau shadow-sm">
+        <div class="type" style="color:var(--orange);font-weight:600">@Model.TypeBillet.Nom</div>
+        <h1 class="h3 fw-bold">@ev.Titre</h1>
+        <p class="text-muted mb-4">@Format.DateLongue(ev.DateDebut)<br />@ev.Lieu, @ev.Ville</p>
+
+        <img src="@Url.Action("Qr", new { id = Model.Id })" alt="QR code" class="qr-grand mb-3" />
+        <div class="code-billet fs-4">@Model.Code</div>
+        <div class="text-muted">@Model.NomParticipant</div>
+
+        <div class="mt-3">
+            @switch (Model.Statut)
+            {
+                case StatutBillet.Valide:
+                    <span class="badge bg-success fs-6"><i class="bi bi-check-circle"></i> Valide — présentez ce QR code à l'entrée</span>
+                    break;
+                case StatutBillet.Utilise:
+                    <span class="badge bg-secondary fs-6">Utilisé le @Format.DateCourte(Model.DateUtilisation ?? DateTime.Now)</span>
+                    break;
+                default:
+                    <span class="badge bg-danger fs-6">Annulé</span>
+                    break;
+            }
+        </div>
+        <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
+            <a asp-action="Pdf" asp-route-id="@Model.Id" class="btn btn-outline-primary"><i class="bi bi-download"></i> Télécharger en PDF</a>
+            <a asp-action="Qr" asp-route-id="@Model.Id" download="@(Model.Code + ".png")" class="btn btn-outline-secondary"><i class="bi bi-qr-code"></i> Télécharger le QR (PNG)</a>
+        </div>
+    </div>
+</div>

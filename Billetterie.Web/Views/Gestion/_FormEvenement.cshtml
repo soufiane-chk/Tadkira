@@ -1,0 +1,60 @@
+@model EvenementFormVM
+<div class="mb-3">
+    <label asp-for="Titre" class="form-label"></label>
+    <input asp-for="Titre" class="form-control" />
+    <span asp-validation-for="Titre" class="text-danger small"></span>
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <label asp-for="Categorie" class="form-label"></label>
+        <select asp-for="Categorie" asp-items="Html.GetEnumSelectList<CategorieEvenement>()" class="form-select"></select>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DateDebut" class="form-label"></label>
+        <input asp-for="DateDebut" type="datetime-local" class="form-control" />
+        <span asp-validation-for="DateDebut" class="text-danger small"></span>
+    </div>
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-md-7">
+        <label asp-for="Lieu" class="form-label"></label>
+        <input asp-for="Lieu" class="form-control" />
+        <span asp-validation-for="Lieu" class="text-danger small"></span>
+    </div>
+    <div class="col-md-5">
+        <label asp-for="Ville" class="form-label"></label>
+        <input asp-for="Ville" class="form-control" list="villes-maroc" />
+        <datalist id="villes-maroc">
+            <option value="Casablanca"></option><option value="Rabat"></option><option value="Marrakech"></option>
+            <option value="Fès"></option><option value="Tanger"></option><option value="Agadir"></option>
+            <option value="Essaouira"></option><option value="Meknès"></option><option value="Oujda"></option>
+            <option value="Tétouan"></option><option value="El Jadida"></option><option value="Kénitra"></option>
+        </datalist>
+        <span asp-validation-for="Ville" class="text-danger small"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+    <span asp-validation-for="Description" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Affiche" class="form-label"></label>
+    @if (!string.IsNullOrEmpty(Model?.ImageUrlActuelle))
+    {
+        <div class="d-flex align-items-center gap-3 mb-2">
+            <img src="@Model.ImageUrlActuelle" alt="Affiche" style="height:70px;border-radius:8px" />
+            <div class="form-check">
+                <input asp-for="SupprimerAffiche" class="form-check-input" />
+                <label asp-for="SupprimerAffiche" class="form-check-label small"></label>
+            </div>
+        </div>
+    }
+    <input asp-for="Affiche" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+    <span asp-validation-for="Affiche" class="text-danger small"></span>
+    <div class="form-text">JPG, PNG ou WEBP fixe (3 Mo maximum). Sans affiche, une illustration est proposée selon la catégorie.</div>
+</div>
+<div class="form-check form-switch mb-4">
+    <input asp-for="EstPublie" class="form-check-input" role="switch" />
+    <label asp-for="EstPublie" class="form-check-label"></label>
+</div>

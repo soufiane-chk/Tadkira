@@ -1,0 +1,13 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Erreur";
+}
+<div class="container vide">
+    <i class="bi bi-bug"></i>
+    <h1 class="h3 text-danger">Une erreur est survenue.</h1>
+    <p>Veuillez réessayer. Si le problème persiste, contactez l'administrateur.</p>
+    @if (Model?.ShowRequestId == true)
+    {
+        <p class="small">Identifiant de la requête : <code>@Model.RequestId</code></p>
+    }
+</div>

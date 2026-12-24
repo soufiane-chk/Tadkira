@@ -1,0 +1,28 @@
+@model ChangerMotDePasseVM
+@{ ViewData["Title"] = "Modifier le mot de passe"; }
+<div class="container">
+    <div class="auth-carte panneau shadow-sm">
+        <h1 class="h3 titre-page mb-4">Modifier le mot de passe</h1>
+        <form asp-action="MotDePasse" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="mb-3">
+                <label asp-for="Actuel" class="form-label"></label>
+                <input asp-for="Actuel" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Actuel" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Nouveau" class="form-label"></label>
+                <input asp-for="Nouveau" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="Nouveau" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Confirmation" class="form-label"></label>
+                <input asp-for="Confirmation" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="Confirmation" class="text-danger small"></span>
+            </div>
+            <button class="btn btn-primary w-100">Modifier le mot de passe</button>
+        </form>
+        <a asp-action="Profil" class="btn btn-outline-secondary w-100 mt-3">Retour au profil</a>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

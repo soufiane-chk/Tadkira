@@ -1,0 +1,48 @@
+@model ConnexionVM
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@using Microsoft.Extensions.Hosting
+@using Microsoft.Extensions.Configuration
+@{
+    ViewData["Title"] = "Connexion";
+}
+<div class="container">
+    <div class="auth-carte panneau shadow-sm">
+        <h1 class="h3 titre-page mb-1">Connexion</h1>
+        <p class="text-muted mb-4">Content de vous revoir !</p>
+        <form asp-action="Connexion" method="post">
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="username" autofocus />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="MotDePasse" class="form-label"></label>
+                <input asp-for="MotDePasse" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="MotDePasse" class="text-danger small"></span>
+            </div>
+            <div class="form-check mb-3">
+                <input asp-for="SeSouvenir" class="form-check-input" />
+                <label asp-for="SeSouvenir" class="form-check-label"></label>
+            </div>
+            <button class="btn btn-primary w-100 btn-lg">Se connecter</button>
+        </form>
+        <p class="text-center mt-3 mb-0 small">Pas encore de compte ? <a asp-action="Inscription" asp-route-returnUrl="@Model.ReturnUrl">Créer un compte</a></p>
+
+        @if (Env.IsDevelopment() && Configuration.GetValue<bool>("DemoData:Enabled"))
+        {
+        <hr />
+        <div class="comptes-demo small">
+            <div class="fw-semibold mb-2"><i class="bi bi-info-circle"></i> Comptes de démonstration (cliquez pour remplir l’email). Utilisez votre mot de passe local.</div>
+            <ul class="list-unstyled mb-0">
+                <li><span class="badge bg-danger">Admin</span> <code data-compte="admin@tadkira.ma">admin@tadkira.ma</code></li>
+                <li><span class="badge bg-primary">Organisateur</span> <code data-compte="organisateur@tadkira.ma">organisateur@tadkira.ma</code></li>
+                <li><span class="badge bg-success">Participant</span> <code data-compte="participant@tadkira.ma">participant@tadkira.ma</code></li>
+            </ul>
+        </div>
+        }
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

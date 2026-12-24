@@ -1,0 +1,59 @@
+@model CatalogueVM
+@{
+    ViewData["Title"] = "Événements";
+}
+<div class="container mt-4">
+    <h1 class="titre-page h2 mb-3">Tous les événements</h1>
+
+    <form method="get" class="panneau py-3 mb-4">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small text-muted mb-1">Recherche</label>
+                <input name="recherche" value="@Model.Recherche" class="form-control" placeholder="Titre, lieu, mot-clé…" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small text-muted mb-1">Ville</label>
+                <select name="ville" class="form-select">
+                    <option value="">Toutes les villes</option>
+                    @foreach (var v in Model.Villes)
+                    {
+                        <option value="@v" selected="@(v == Model.Ville)">@v</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small text-muted mb-1">Catégorie</label>
+                <select name="categorie" class="form-select">
+                    <option value="">Toutes</option>
+                    @foreach (var c in Enum.GetValues<CategorieEvenement>())
+                    {
+                        <option value="@c" selected="@(c == Model.Categorie)">@c.NomAffiche()</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button class="btn btn-primary"><i class="bi bi-funnel"></i> Filtrer</button>
+            </div>
+        </div>
+        <div class="form-check mt-2">
+            <input class="form-check-input" type="checkbox" name="passes" value="true" id="passes" checked="@Model.InclurePasses" onchange="this.form.submit()" />
+            <label class="form-check-label small" for="passes">Inclure les événements passés</label>
+        </div>
+    </form>
+
+    <p class="text-muted small">@Model.Evenements.Count événement(s) trouvé(s)</p>
+
+    @if (Model.Evenements.Count == 0)
+    {
+        <div class="vide"><i class="bi bi-search"></i>Aucun événement ne correspond à votre recherche.<br /><a asp-action="Index">Réinitialiser les filtres</a></div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var carte in Model.Evenements)
+            {
+                <partial name="_CarteEvenement" model="carte" />
+            }
+        </div>
+    }
+</div>

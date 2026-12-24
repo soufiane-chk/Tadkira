@@ -1,0 +1,88 @@
+@model ModifierEvenementVM
+@{
+    ViewData["Title"] = "Modifier " + Model.Form.Titre;
+    var id = Model.Form.Id;
+}
+<div class="container mt-4">
+    <a asp-action="Index" class="small text-decoration-none"><i class="bi bi-arrow-left"></i> Mes événements</a>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 mb-4">
+        <h1 class="titre-page h2 mb-0">@Model.Form.Titre</h1>
+        <div class="d-flex gap-2">
+            <a asp-controller="Evenements" asp-action="Details" asp-route-id="@id" class="btn btn-outline-secondary"><i class="bi bi-eye"></i> Voir la page publique</a>
+            <a asp-action="Participants" asp-route-id="@id" class="btn btn-outline-secondary"><i class="bi bi-people"></i> Participants</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <form asp-action="Modifier" asp-route-id="@id" method="post" enctype="multipart/form-data" class="panneau">
+                <h2 class="h5 fw-bold mb-3">Informations</h2>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+                <partial name="_FormEvenement" for="Form" />
+                <button class="btn btn-primary"><i class="bi bi-save"></i> Enregistrer</button>
+            </form>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="panneau mb-4">
+                <h2 class="h5 fw-bold mb-3">Types de billets</h2>
+                @if (Model.Types.Count == 0)
+                {
+                    <div class="alert alert-warning small mb-0"><i class="bi bi-exclamation-triangle"></i> Aucun type de billet : l'événement ne peut pas encore être vendu. Ajoutez-en un ci-dessous.</div>
+                }
+                else
+                {
+                    <table class="table table-tadkira align-middle mb-0">
+                        <thead><tr><th>Billet</th><th class="text-end">Prix</th><th>Vendus</th><th></th></tr></thead>
+                        <tbody>
+                            @foreach (var l in Model.Types)
+                            {
+                                var t = l.Type;
+                                <tr>
+                                    <td><div class="fw-semibold">@t.Nom</div><div class="small text-muted">@t.Description</div></td>
+                                    <td class="text-end text-nowrap">@Format.Prix(t.Prix)</td>
+                                    <td class="small text-nowrap">@l.Vendus / @t.Quota</td>
+                                    <td class="text-end text-nowrap">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modal-type-@t.Id"><i class="bi bi-pencil"></i></button>
+                                        <form asp-action="SupprimerType" asp-route-id="@t.Id" method="post" class="d-inline" data-confirmer="Supprimer le billet « @t.Nom » ?">
+                                            <button class="btn btn-sm btn-outline-danger" @(l.Vendus > 0 ? "disabled" : "") title="@(l.Vendus > 0 ? "Déjà vendu : suppression impossible" : "Supprimer")"><i class="bi bi-trash"></i></button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+
+            <form asp-action="EnregistrerType" method="post" class="panneau">
+                <h2 class="h6 fw-bold mb-3"><i class="bi bi-plus-circle"></i> Ajouter un type de billet</h2>
+                <partial name="_FormTypeBillet" model="Model.NouveauType" />
+                <button class="btn btn-accent"><i class="bi bi-plus-lg"></i> Ajouter</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@* Une fenêtre de modification par type de billet *@
+@foreach (var l in Model.Types)
+{
+    var t = l.Type;
+    <div class="modal fade" id="modal-type-@t.Id" tabindex="-1">
+        <div class="modal-dialog">
+            <form asp-action="EnregistrerType" method="post" class="modal-content">
+                <div class="modal-header"><h5 class="modal-title">Modifier « @t.Nom »</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <input type="hidden" name="NouveauType.Id" value="@t.Id" />
+                    <partial name="_FormTypeBillet" model="new TypeBilletFormVM { Id = t.Id, EvenementId = t.EvenementId, Nom = t.Nom, Description = t.Description, Prix = t.Prix, Quota = t.Quota, MaxParCommande = t.MaxParCommande }" />
+                    @if (l.Vendus > 0)
+                    {
+                        <div class="form-text">@l.Vendus billet(s) déjà vendu(s) : le nombre de places ne peut pas être inférieur.</div>
+                    }
+                </div>
+                <div class="modal-footer"><button class="btn btn-primary">Enregistrer</button></div>
+            </form>
+        </div>
+    </div>
+}
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

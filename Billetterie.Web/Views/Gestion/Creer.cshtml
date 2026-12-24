@@ -1,0 +1,15 @@
+@model EvenementFormVM
+@{
+    ViewData["Title"] = "Nouvel événement";
+}
+<div class="container mt-4" style="max-width:860px">
+    <a asp-action="Index" class="small text-decoration-none"><i class="bi bi-arrow-left"></i> Mes événements</a>
+    <h1 class="titre-page h2 mt-2 mb-1">Nouvel événement</h1>
+    <p class="text-muted">Étape 1/2 : les informations. À l'étape suivante, vous ajouterez les types de billets.</p>
+    <form asp-action="Creer" method="post" enctype="multipart/form-data" class="panneau">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+        <partial name="_FormEvenement" model="Model" />
+        <button class="btn btn-primary btn-lg">Continuer <i class="bi bi-arrow-right"></i></button>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

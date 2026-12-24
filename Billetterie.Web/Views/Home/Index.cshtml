@@ -1,0 +1,91 @@
+@model List<EvenementCarteVM>
+@{
+    ViewData["Title"] = "Accueil";
+    var une = Model.FirstOrDefault();
+    var suivants = Model.Skip(1).ToList();
+}
+<section class="hero">
+    <div class="container">
+        <p class="surtitre">Tadkira</p>
+        <h1>Votre billet tient<br />dans un QR code.</h1>
+        <p class="lead">Concerts, conférences, matchs et festivals partout au Maroc. Réservez en une minute et entrez d'un simple scan.</p>
+        <div class="hero-actions">
+            <a asp-controller="Evenements" asp-action="Index" class="btn btn-primary btn-lg">Voir les événements</a>
+            @if (User.Identity?.IsAuthenticated != true)
+            {
+                <a asp-controller="Account" asp-action="Inscription" class="btn btn-outline-primary btn-lg">Créer un compte</a>
+            }
+        </div>
+
+        <div class="billet-vitrine" aria-hidden="true">
+            <div class="gauche">
+                <div class="champ">Événement</div>
+                <div class="valeur">@(une?.Evenement.Titre ?? "Votre prochain événement")</div>
+                <div class="d-flex gap-4">
+                    <div><div class="champ">Date</div><div class="valeur">@(une != null ? une.Evenement.DateDebut.ToString("dd/MM/yyyy") : "Bientôt")</div></div>
+                    <div><div class="champ">Ville</div><div class="valeur">@(une?.Evenement.Ville ?? "Maroc")</div></div>
+                </div>
+                <div class="champ">Catégorie</div>
+                <div class="valeur mb-0">VIP</div>
+            </div>
+            <div class="droite"><i class="bi bi-qr-code"></i></div>
+        </div>
+    </div>
+</section>
+
+@if (une != null)
+{
+    var ev = une.Evenement;
+    <section class="container mt-3">
+        <div class="tuile-une">
+            <div class="categorie">À la une · @ev.Categorie.NomAffiche()</div>
+            <h2>@ev.Titre</h2>
+            <p class="mb-3">@Format.DateLongue(ev.DateDebut) · @ev.Ville</p>
+            <div class="d-flex justify-content-center align-items-center gap-4 flex-wrap">
+                <a asp-controller="Evenements" asp-action="Details" asp-route-id="@ev.Id" class="btn btn-primary">Réserver</a>
+                <a asp-controller="Evenements" asp-action="Details" asp-route-id="@ev.Id" class="lien-chevron clair">En savoir plus</a>
+            </div>
+            <div class="visuel cat-@ev.Categorie.ToString().ToLower()">
+                <img src="@CarteHelper.Affiche(ev)" class="affiche-evenement" alt="" loading="lazy" />
+            </div>
+        </div>
+    </section>
+}
+
+<section class="container mt-5 pt-4">
+    <div class="text-center mb-4">
+        <h2 class="section-titre mb-3">Prochains événements</h2>
+        <div class="puces-categories">
+            @foreach (var cat in Enum.GetValues<CategorieEvenement>())
+            {
+                <a class="puce-categorie" asp-controller="Evenements" asp-action="Index" asp-route-categorie="@cat">@cat.NomAffiche()</a>
+            }
+        </div>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="vide"><i class="bi bi-calendar"></i>Aucun événement n'est prévu pour l'instant. Revenez bientôt.</div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var carte in suivants)
+            {
+                <partial name="_CarteEvenement" model="carte" />
+            }
+        </div>
+        <div class="text-center mt-4">
+            <a asp-controller="Evenements" asp-action="Index" class="lien-chevron">Voir tous les événements</a>
+        </div>
+    }
+</section>
+
+<section class="container mt-5 pt-4">
+    <h2 class="section-titre text-center mb-4">Comment ça marche ?</h2>
+    <div class="etapes">
+        <div class="etape"><div class="numero">1</div><h3>Choisissez</h3><p>Standard, VIP ou tarif étudiant. Consultez les places restantes avant de réserver.</p></div>
+        <div class="etape"><div class="numero">2</div><h3>Payez</h3><p>Retrouvez vos billets PDF et leur QR code dans votre boîte mail simulée.</p></div>
+        <div class="etape"><div class="numero">3</div><h3>Entrez</h3><p>L'organisateur scanne votre téléphone à l'entrée. Chaque billet n'est valable qu'une fois.</p></div>
+    </div>
+</section>

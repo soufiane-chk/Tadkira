@@ -44,7 +44,7 @@ C'est tout ! Au premier lancement en mode Development, l'application **crée aut
 > **Base issue de l'ancienne version :** si la base avait été créée par `EnsureCreated`, elle ne possède pas d'historique de migrations. Cette version refuse de l'écraser. Sauvegardez-la (export SQL phpMyAdmin) puis utilisez un nouveau nom de base dans la chaîne de connexion, par exemple `billetterie_v2_db`. Ne supprimez jamais une base contenant des données à conserver. Si vous voulez reprendre ces données, une migration de reprise spécifique doit être préparée.
 > Les migrations futures s'appliquent sans recréer la base. La version MariaDB cible est configurée dans `Database:ServerVersion` (par défaut 10.4 pour XAMPP). Pour un serveur MySQL, indiquez une version compatible au format `8.0.36-mysql`.
 
-### Comptes de démonstration (mot de passe : `Demo123!`)
+### Comptes de démonstration (mot de passe local)
 
 Créés et affichés uniquement en mode Development si `DemoData:Enabled` vaut `true`. Utiliser une base vide séparée pour toute autre utilisation.
 
@@ -55,7 +55,7 @@ Créés et affichés uniquement en mode Development si `DemoData:Enabled` vaut `
 | Organisateur | `bde@tadkira.ma`          | (2e organisateur, pour montrer le cloisonnement) |
 | Participant  | `participant@tadkira.ma`  | Acheter des billets, PDF, annuler |
 
-Sur la page de connexion, cliquez sur un email pour remplir le formulaire automatiquement.
+Dans Docker, renseignez les deux mots de passe dans votre fichier local `.env` (voir DOCKER.md). Hors Docker, définissez une valeur locale pour `DemoData:Password` avant le démarrage en mode Development, par exemple via les secrets utilisateur .NET ou la variable d’environnement `DemoData__Password`. Choisissez au moins 8 caractères, dont un chiffre et une lettre minuscule. Sur la page de connexion, cliquer sur un email le renseigne automatiquement ; saisir ensuite le mot de passe local.
 
 ---
 

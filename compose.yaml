@@ -1,0 +1,44 @@
+# Démonstration locale : aucun port de base de données exposé.
+name: tadkira
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: billetterie_db
+      MARIADB_USER: tadkira
+      MARIADB_PASSWORD: "${TADKIRA_DB_PASSWORD:?Copiez .env.example vers .env}"
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      TZ: Africa/Casablanca
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+  web:
+    image: "${TADKIRA_IMAGE:-tadkira:3.0}"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${TADKIRA_PORT:-8080}:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__DefaultConnection: "Server=db;Port=3306;Database=billetterie_db;User=tadkira;Password=${TADKIRA_DB_PASSWORD:?Copiez .env.example vers .env};"
+      Database__ServerVersion: "10.11.0-mariadb"
+      DemoData__Enabled: "true"
+      DemoData__Password: "${TADKIRA_DEMO_PASSWORD:?Définissez le mot de passe demo dans .env}"
+      HttpsRedirection__Enabled: "false"
+      TZ: Africa/Casablanca
+    volumes:
+      - uploads:/app/wwwroot/uploads
+      - keys:/home/app/.aspnet/DataProtection-Keys
+    restart: unless-stopped
+volumes:
+  db-data:
+  uploads:
+  keys:

@@ -1,0 +1,72 @@
+@model List<Billet>
+@{
+    var ev = (Evenement)ViewBag.Evenement;
+    ViewData["Title"] = "Participants — " + ev.Titre;
+    var valides = Model.Count(b => b.Statut != StatutBillet.Annule);
+    var scannes = Model.Count(b => b.Statut == StatutBillet.Utilise);
+}
+<div class="container mt-4">
+    <a asp-action="Index" class="small text-decoration-none"><i class="bi bi-arrow-left"></i> Mes événements</a>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 mb-3">
+        <div>
+            <h1 class="titre-page h2 mb-0">Participants</h1>
+            <div class="text-muted">@ev.Titre · @Format.DateCourte(ev.DateDebut)</div>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-controller="Scan" asp-action="Index" asp-route-evenementId="@ev.Id" class="btn btn-primary"><i class="bi bi-qr-code-scan"></i> Scanner</a>
+            <a asp-action="ExportCsv" asp-route-id="@ev.Id" class="btn btn-outline-success"><i class="bi bi-filetype-csv"></i> Exporter (Excel)</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-sm-4"><div class="kpi"><div class="libelle">Billets valides</div><div class="valeur">@valides</div></div></div>
+        <div class="col-sm-4"><div class="kpi"><div class="libelle">Entrées scannées</div><div class="valeur">@scannes</div></div></div>
+        <div class="col-sm-4"><div class="kpi"><div class="libelle">Annulés</div><div class="valeur">@Model.Count(b => b.Statut == StatutBillet.Annule)</div></div></div>
+    </div>
+
+    <form method="get" class="mb-3 d-flex gap-2" style="max-width:480px">
+        <input type="hidden" name="id" value="@ev.Id" />
+        <input name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Nom, code billet ou référence…" />
+        <button class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+    </form>
+
+    <div class="panneau p-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-sm table-hover table-tadkira align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th class="ps-3">Participant</th><th>Acheteur</th><th>Billet</th><th>Code</th><th>Commande</th><th>Statut</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var b in Model)
+                    {
+                        <tr>
+                            <td class="ps-3 fw-semibold">@b.NomParticipant</td>
+                            <td class="small">@b.Commande!.Utilisateur?.Email</td>
+                            <td>@b.TypeBillet!.Nom <span class="text-muted small">(@Format.Prix(b.PrixPaye))</span></td>
+                            <td><span class="code-billet small">@b.Code</span></td>
+                            <td class="small">@b.Commande.Reference<br /><span class="text-muted">@Format.DateCourte(b.Commande.DateCommande)</span></td>
+                            <td>
+                                @switch (b.Statut)
+                                {
+                                    case StatutBillet.Utilise:
+                                        <span class="badge bg-success">Entré · @b.DateUtilisation?.ToString("dd/MM HH:mm")</span>
+                                        break;
+                                    case StatutBillet.Annule:
+                                        <span class="badge bg-danger">Annulé</span>
+                                        break;
+                                    default:
+                                        <span class="badge bg-light text-dark border">Pas encore entré</span>
+                                        break;
+                                }
+                            </td>
+                        </tr>
+                    }
+                    @if (Model.Count == 0)
+                    {
+                        <tr><td colspan="6" class="vide">Aucun billet vendu pour l'instant.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

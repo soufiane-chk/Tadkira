@@ -1,0 +1,246 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a4f17d8c-a05d-46a1-bc01-9d63bda34097" name="@022d6a396b44 2026-12-18 20:14:18" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-18T20:14:19.0043512+00:00" queuing="2026-12-18T20:14:19.0043513+00:00" start="2026-12-18T20:14:18.2805964+00:00" finish="2026-12-18T20:14:26.6207216+00:00" />
+  <TestSettings name="default" id="9b4a9d91-e0ac-48c3-b198-8e329cdd8e37">
+    <Deployment runDeploymentRoot="_022d6a396b44_2026-12-18_20_14_18" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="4c16a748-fe2d-4c58-bbec-58e9cb5c4422" testId="7bb95e71-dba2-b74a-6cb8-abc3ec04a85b" testName="Billetterie.Tests.TestsUnitaires.TableauDeBord_CalculeRemplissage(capacite: 100, vendus: 80, scannes: 40, taux: 80)" computerName="022d6a396b44" duration="00:00:00.0004393" startTime="2026-12-18T20:14:18.9117716+00:00" endTime="2026-12-18T20:14:18.9117716+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4c16a748-fe2d-4c58-bbec-58e9cb5c4422" />
+    <UnitTestResult executionId="eb243d25-e1ec-46e3-8058-cf2741eb1e24" testId="e57b0895-95ba-88bb-905b-0f874d8fbf7d" testName="Billetterie.Tests.TestsUnitaires.FormatPrix_GereLaGratuite" computerName="022d6a396b44" duration="00:00:00.0009073" startTime="2026-12-18T20:14:19.5336751+00:00" endTime="2026-12-18T20:14:19.5336751+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eb243d25-e1ec-46e3-8058-cf2741eb1e24" />
+    <UnitTestResult executionId="0139842a-72f5-4637-8f21-18b672761182" testId="145ce1e8-6c83-ced0-1b20-356023f6ebfc" testName="Billetterie.Tests.TestsIntegration.Navigation_AutorisationsEtCatalogue" computerName="022d6a396b44" duration="00:00:00.7539531" startTime="2026-12-18T20:14:26.0243795+00:00" endTime="2026-12-18T20:14:26.0243797+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0139842a-72f5-4637-8f21-18b672761182" />
+    <UnitTestResult executionId="0112ae4e-b0bd-44b5-aaa7-70d339f4c3a0" testId="7ab064e4-1318-0b09-60c5-19348abd1ed0" testName="Billetterie.Tests.TestsIntegration.Gestion_CreationModificationTypeExportEtSuppression" computerName="022d6a396b44" duration="00:00:01.1024622" startTime="2026-12-18T20:14:22.5291415+00:00" endTime="2026-12-18T20:14:22.5291417+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0112ae4e-b0bd-44b5-aaa7-70d339f4c3a0" />
+    <UnitTestResult executionId="a077b45e-cc68-4c57-b56d-ee71e9b12036" testId="2094c82a-b33d-5ebd-e1cb-3c3e7ba505a3" testName="Billetterie.Tests.TestsUnitaires.TypeBillet_ValidePrixEtQuotas(prix: -1, quota: 10, maximum: 6, attendu: False)" computerName="022d6a396b44" duration="00:00:00.0131419" startTime="2026-12-18T20:14:18.8941888+00:00" endTime="2026-12-18T20:14:18.8942027+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a077b45e-cc68-4c57-b56d-ee71e9b12036" />
+    <UnitTestResult executionId="7fcac2be-6863-4eb0-a322-39bb95084c43" testId="3285a087-4b9a-1644-6114-23c09fff8131" testName="Billetterie.Tests.TestsUnitaires.TableauDeBord_CalculeRemplissage(capacite: 0, vendus: 0, scannes: 0, taux: 0)" computerName="022d6a396b44" duration="00:00:00.0035874" startTime="2026-12-18T20:14:18.9112624+00:00" endTime="2026-12-18T20:14:18.9112624+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7fcac2be-6863-4eb0-a322-39bb95084c43" />
+    <UnitTestResult executionId="41a8b4b2-6fd4-41a9-b96b-9be12e37a50f" testId="ee0f13ac-c781-a2ff-da8c-6e0986e966f7" testName="Billetterie.Tests.TestsUnitaires.ReferenceCommande_ContientLaDate" computerName="022d6a396b44" duration="00:00:00.0027236" startTime="2026-12-18T20:14:18.9659937+00:00" endTime="2026-12-18T20:14:18.9659939+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="41a8b4b2-6fd4-41a9-b96b-9be12e37a50f" />
+    <UnitTestResult executionId="da1cc065-bdf8-4a09-a815-303a6c2825d2" testId="061cb746-79f7-ad05-d06e-ef64d7964cb0" testName="Billetterie.Tests.TestsIntegration.ParcoursHttp_AchatPdfMailScanEtControleAcces" computerName="022d6a396b44" duration="00:00:01.2303765" startTime="2026-12-18T20:14:24.0084790+00:00" endTime="2026-12-18T20:14:24.0084792+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="da1cc065-bdf8-4a09-a815-303a6c2825d2" />
+    <UnitTestResult executionId="36a6a683-2594-4baf-8043-31a54eb00c6f" testId="eeb592d2-98a6-9505-0de5-7925a1314ffd" testName="Billetterie.Tests.TestsIntegration.Scan_DeuxScansSimultanesUneSeuleEntree" computerName="022d6a396b44" duration="00:00:00.3151073" startTime="2026-12-18T20:14:26.5102797+00:00" endTime="2026-12-18T20:14:26.5102800+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="36a6a683-2594-4baf-8043-31a54eb00c6f" />
+    <UnitTestResult executionId="b94930c3-d1e0-4251-9f05-3d555c0eab72" testId="3a5b512f-601a-6773-96c3-8b86919c41e6" testName="Billetterie.Tests.TestsUnitaires.TypeBillet_ValidePrixEtQuotas(prix: 0, quota: 10, maximum: 6, attendu: True)" computerName="022d6a396b44" duration="00:00:00.0001065" startTime="2026-12-18T20:14:18.8980890+00:00" endTime="2026-12-18T20:14:18.8980890+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b94930c3-d1e0-4251-9f05-3d555c0eab72" />
+    <UnitTestResult executionId="9041dac5-8194-426d-ac15-f079b0953c9a" testId="87dc7be2-9250-a881-4d6d-b1d2d73ddbba" testName="Billetterie.Tests.TestsUnitaires.QrCode_EstUnPng" computerName="022d6a396b44" duration="00:00:00.0496685" startTime="2026-12-18T20:14:18.9616362+00:00" endTime="2026-12-18T20:14:18.9616364+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9041dac5-8194-426d-ac15-f079b0953c9a" />
+    <UnitTestResult executionId="ff11b0d2-2761-422d-b902-8965fdc1f585" testId="403551d9-b973-0eec-1d5b-5b9a165d129a" testName="Billetterie.Tests.TestsUnitaires.CodesBillets_FormatEtUnicite" computerName="022d6a396b44" duration="00:00:00.0104459" startTime="2026-12-18T20:14:18.9075436+00:00" endTime="2026-12-18T20:14:18.9075438+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ff11b0d2-2761-422d-b902-8965fdc1f585" />
+    <UnitTestResult executionId="4b37bea2-a4db-4b5d-b8ff-1ffa156e0b64" testId="f1d6b388-082f-3e0d-5049-a82b84dbef45" testName="Billetterie.Tests.TestsUnitaires.Pdf_EstUnDocumentGenere" computerName="022d6a396b44" duration="00:00:00.5680100" startTime="2026-12-18T20:14:19.5328394+00:00" endTime="2026-12-18T20:14:19.5328396+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4b37bea2-a4db-4b5d-b8ff-1ffa156e0b64" />
+    <UnitTestResult executionId="cb8c1d02-ab1c-45a5-b981-cbe5b71f8876" testId="6c7c00ff-b4bd-3d42-11f6-96ccece5256b" testName="Billetterie.Tests.TestsUnitaires.TypeBillet_ValidePrixEtQuotas(prix: 100, quota: 10, maximum: 21, attendu: False)" computerName="022d6a396b44" duration="00:00:00.0013838" startTime="2026-12-18T20:14:18.8977712+00:00" endTime="2026-12-18T20:14:18.8977713+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cb8c1d02-ab1c-45a5-b981-cbe5b71f8876" />
+    <UnitTestResult executionId="20ec92c1-93f2-4ba0-a220-d10a2a87424a" testId="52e0677f-2d60-7c51-41ca-8aa61551404b" testName="Billetterie.Tests.TestsUnitaires.TableauDeBord_CalculeRemplissage(capacite: 50, vendus: 50, scannes: 25, taux: 100)" computerName="022d6a396b44" duration="00:00:00.0000088" startTime="2026-12-18T20:14:18.9118118+00:00" endTime="2026-12-18T20:14:18.9118119+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="20ec92c1-93f2-4ba0-a220-d10a2a87424a" />
+    <UnitTestResult executionId="f79d5b68-4ed7-415f-9b63-28c2e5e905f8" testId="03dc72ee-3705-52d8-ef4b-d7ed8c861065" testName="Billetterie.Tests.TestsUnitaires.ModelProfil_RefuseNomVide" computerName="022d6a396b44" duration="00:00:00.0013330" startTime="2026-12-18T20:14:18.8981317+00:00" endTime="2026-12-18T20:14:18.8981317+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f79d5b68-4ed7-415f-9b63-28c2e5e905f8" />
+    <UnitTestResult executionId="61509586-1ef5-4f06-a657-fe5ad320d3b5" testId="6958b63d-1db6-b301-e4b8-c7d446d481f1" testName="Billetterie.Tests.TestsIntegration.Profil_ModificationPersisteEtCsrfObligatoire" computerName="022d6a396b44" duration="00:00:00.1696050" startTime="2026-12-18T20:14:26.1945568+00:00" endTime="2026-12-18T20:14:26.1945571+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="61509586-1ef5-4f06-a657-fe5ad320d3b5" />
+    <UnitTestResult executionId="bde3cd59-729d-4170-a3bf-9d7c50f3ce7a" testId="d2307ef0-e8fe-9819-3246-369e3ceebe9f" testName="Billetterie.Tests.TestsIntegration.Migration_CreeLesTablesEtRolesSansComptesDemo" computerName="022d6a396b44" duration="00:00:00.0585716" startTime="2026-12-18T20:14:22.7766761+00:00" endTime="2026-12-18T20:14:22.7766763+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bde3cd59-729d-4170-a3bf-9d7c50f3ce7a" />
+    <UnitTestResult executionId="b6526e5c-652f-48d9-83bf-437433650e45" testId="33a4c729-d438-304b-cba6-b1735bc7cdcf" testName="Billetterie.Tests.TestsUnitaires.TypeBillet_ValidePrixEtQuotas(prix: 100, quota: 0, maximum: 6, attendu: False)" computerName="022d6a396b44" duration="00:00:00.0000788" startTime="2026-12-18T20:14:18.8980621+00:00" endTime="2026-12-18T20:14:18.8980621+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b6526e5c-652f-48d9-83bf-437433650e45" />
+    <UnitTestResult executionId="04f43fa5-a845-4d3b-bd16-a114af8f086c" testId="20bd1445-118d-ea3b-2e7c-12a27c683714" testName="Billetterie.Tests.TestsIntegration.Achat_RefuseMaximumEvenementPasseBrouillonEtTypeInvalide" computerName="022d6a396b44" duration="00:00:00.1866684" startTime="2026-12-18T20:14:22.7175826+00:00" endTime="2026-12-18T20:14:22.7175828+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="04f43fa5-a845-4d3b-bd16-a114af8f086c" />
+    <UnitTestResult executionId="64b5e8f4-d3ed-4252-b5e4-54676c86543f" testId="fb9380d8-87a8-4b52-3c33-545c2edff4b8" testName="Billetterie.Tests.TestsIntegration.Achat_DeuxAchatsSimultanesNeDepassentPasQuota" computerName="022d6a396b44" duration="00:00:00.0721445" startTime="2026-12-18T20:14:24.9059141+00:00" endTime="2026-12-18T20:14:24.9059143+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="64b5e8f4-d3ed-4252-b5e4-54676c86543f" />
+    <UnitTestResult executionId="7f638ee2-52ab-42c0-8e59-b9ca68901706" testId="feacaa4b-9df6-850e-a400-8f46fb5acbda" testName="Billetterie.Tests.TestsIntegration.Annulation_RefuseAutreAcheteurEtMoinsDe48Heures" computerName="022d6a396b44" duration="00:00:00.0953186" startTime="2026-12-18T20:14:24.1044003+00:00" endTime="2026-12-18T20:14:24.1044005+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7f638ee2-52ab-42c0-8e59-b9ca68901706" />
+    <UnitTestResult executionId="f30c44ae-0761-417f-ad31-ed0218d51506" testId="37409d2c-2bb2-bbe4-2d60-accde174761c" testName="Billetterie.Tests.TestsIntegration.Admin_ChangeRoleEtRefuseModificationDeSonPropreCompte" computerName="022d6a396b44" duration="00:00:00.3661506" startTime="2026-12-18T20:14:25.2697194+00:00" endTime="2026-12-18T20:14:25.2697197+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f30c44ae-0761-417f-ad31-ed0218d51506" />
+    <UnitTestResult executionId="715acbf2-00a1-457c-b3bc-aac864927499" testId="b2ada7ba-f64b-1dfe-f5a8-a4523b614e41" testName="Billetterie.Tests.TestsIntegration.Inscription_EtChangementMotDePasse" computerName="022d6a396b44" duration="00:00:00.5719651" startTime="2026-12-18T20:14:24.6769035+00:00" endTime="2026-12-18T20:14:24.6769037+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="715acbf2-00a1-457c-b3bc-aac864927499" />
+    <UnitTestResult executionId="9ffb319d-8d28-43d5-aecd-2bc4d4adc2ba" testId="41ac8e13-2567-6952-b9d9-13ad2647f630" testName="Billetterie.Tests.TestsIntegration.Achat_QuotaPrixEmailEtPlacesLiberees" computerName="022d6a396b44" duration="00:00:00.1529883" startTime="2026-12-18T20:14:24.8303840+00:00" endTime="2026-12-18T20:14:24.8303842+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ffb319d-8d28-43d5-aecd-2bc4d4adc2ba" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Billetterie.Tests.TestsUnitaires.TableauDeBord_CalculeRemplissage(capacite: 50, vendus: 50, scannes: 25, taux: 100)" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="52e0677f-2d60-7c51-41ca-8aa61551404b">
+      <Execution id="20ec92c1-93f2-4ba0-a220-d10a2a87424a" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsUnitaires" name="TableauDeBord_CalculeRemplissage" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsIntegration.Annulation_RefuseAutreAcheteurEtMoinsDe48Heures" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="feacaa4b-9df6-850e-a400-8f46fb5acbda">
+      <Execution id="7f638ee2-52ab-42c0-8e59-b9ca68901706" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsIntegration" name="Annulation_RefuseAutreAcheteurEtMoinsDe48Heures" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsUnitaires.TypeBillet_ValidePrixEtQuotas(prix: 100, quota: 10, maximum: 21, attendu: False)" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="6c7c00ff-b4bd-3d42-11f6-96ccece5256b">
+      <Execution id="cb8c1d02-ab1c-45a5-b981-cbe5b71f8876" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsUnitaires" name="TypeBillet_ValidePrixEtQuotas" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsIntegration.Navigation_AutorisationsEtCatalogue" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="145ce1e8-6c83-ced0-1b20-356023f6ebfc">
+      <Execution id="0139842a-72f5-4637-8f21-18b672761182" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsIntegration" name="Navigation_AutorisationsEtCatalogue" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsIntegration.Admin_ChangeRoleEtRefuseModificationDeSonPropreCompte" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="37409d2c-2bb2-bbe4-2d60-accde174761c">
+      <Execution id="f30c44ae-0761-417f-ad31-ed0218d51506" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsIntegration" name="Admin_ChangeRoleEtRefuseModificationDeSonPropreCompte" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsIntegration.Gestion_CreationModificationTypeExportEtSuppression" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="7ab064e4-1318-0b09-60c5-19348abd1ed0">
+      <Execution id="0112ae4e-b0bd-44b5-aaa7-70d339f4c3a0" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsIntegration" name="Gestion_CreationModificationTypeExportEtSuppression" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsIntegration.Profil_ModificationPersisteEtCsrfObligatoire" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="6958b63d-1db6-b301-e4b8-c7d446d481f1">
+      <Execution id="61509586-1ef5-4f06-a657-fe5ad320d3b5" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsIntegration" name="Profil_ModificationPersisteEtCsrfObligatoire" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsIntegration.Scan_DeuxScansSimultanesUneSeuleEntree" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="eeb592d2-98a6-9505-0de5-7925a1314ffd">
+      <Execution id="36a6a683-2594-4baf-8043-31a54eb00c6f" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsIntegration" name="Scan_DeuxScansSimultanesUneSeuleEntree" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsUnitaires.QrCode_EstUnPng" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="87dc7be2-9250-a881-4d6d-b1d2d73ddbba">
+      <Execution id="9041dac5-8194-426d-ac15-f079b0953c9a" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsUnitaires" name="QrCode_EstUnPng" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsUnitaires.Pdf_EstUnDocumentGenere" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="f1d6b388-082f-3e0d-5049-a82b84dbef45">
+      <Execution id="4b37bea2-a4db-4b5d-b8ff-1ffa156e0b64" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsUnitaires" name="Pdf_EstUnDocumentGenere" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsUnitaires.ReferenceCommande_ContientLaDate" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="ee0f13ac-c781-a2ff-da8c-6e0986e966f7">
+      <Execution id="41a8b4b2-6fd4-41a9-b96b-9be12e37a50f" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsUnitaires" name="ReferenceCommande_ContientLaDate" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsUnitaires.ModelProfil_RefuseNomVide" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="03dc72ee-3705-52d8-ef4b-d7ed8c861065">
+      <Execution id="f79d5b68-4ed7-415f-9b63-28c2e5e905f8" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsUnitaires" name="ModelProfil_RefuseNomVide" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsIntegration.Migration_CreeLesTablesEtRolesSansComptesDemo" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="d2307ef0-e8fe-9819-3246-369e3ceebe9f">
+      <Execution id="bde3cd59-729d-4170-a3bf-9d7c50f3ce7a" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsIntegration" name="Migration_CreeLesTablesEtRolesSansComptesDemo" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsUnitaires.CodesBillets_FormatEtUnicite" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="403551d9-b973-0eec-1d5b-5b9a165d129a">
+      <Execution id="ff11b0d2-2761-422d-b902-8965fdc1f585" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsUnitaires" name="CodesBillets_FormatEtUnicite" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsIntegration.Achat_DeuxAchatsSimultanesNeDepassentPasQuota" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="fb9380d8-87a8-4b52-3c33-545c2edff4b8">
+      <Execution id="64b5e8f4-d3ed-4252-b5e4-54676c86543f" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsIntegration" name="Achat_DeuxAchatsSimultanesNeDepassentPasQuota" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsUnitaires.TableauDeBord_CalculeRemplissage(capacite: 0, vendus: 0, scannes: 0, taux: 0)" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="3285a087-4b9a-1644-6114-23c09fff8131">
+      <Execution id="7fcac2be-6863-4eb0-a322-39bb95084c43" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsUnitaires" name="TableauDeBord_CalculeRemplissage" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsUnitaires.FormatPrix_GereLaGratuite" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="e57b0895-95ba-88bb-905b-0f874d8fbf7d">
+      <Execution id="eb243d25-e1ec-46e3-8058-cf2741eb1e24" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsUnitaires" name="FormatPrix_GereLaGratuite" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsUnitaires.TypeBillet_ValidePrixEtQuotas(prix: 100, quota: 0, maximum: 6, attendu: False)" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="33a4c729-d438-304b-cba6-b1735bc7cdcf">
+      <Execution id="b6526e5c-652f-48d9-83bf-437433650e45" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsUnitaires" name="TypeBillet_ValidePrixEtQuotas" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsIntegration.Achat_RefuseMaximumEvenementPasseBrouillonEtTypeInvalide" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="20bd1445-118d-ea3b-2e7c-12a27c683714">
+      <Execution id="04f43fa5-a845-4d3b-bd16-a114af8f086c" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsIntegration" name="Achat_RefuseMaximumEvenementPasseBrouillonEtTypeInvalide" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsIntegration.Inscription_EtChangementMotDePasse" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="b2ada7ba-f64b-1dfe-f5a8-a4523b614e41">
+      <Execution id="715acbf2-00a1-457c-b3bc-aac864927499" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsIntegration" name="Inscription_EtChangementMotDePasse" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsIntegration.Achat_QuotaPrixEmailEtPlacesLiberees" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="41ac8e13-2567-6952-b9d9-13ad2647f630">
+      <Execution id="9ffb319d-8d28-43d5-aecd-2bc4d4adc2ba" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsIntegration" name="Achat_QuotaPrixEmailEtPlacesLiberees" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsUnitaires.TypeBillet_ValidePrixEtQuotas(prix: -1, quota: 10, maximum: 6, attendu: False)" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="2094c82a-b33d-5ebd-e1cb-3c3e7ba505a3">
+      <Execution id="a077b45e-cc68-4c57-b56d-ee71e9b12036" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsUnitaires" name="TypeBillet_ValidePrixEtQuotas" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsIntegration.ParcoursHttp_AchatPdfMailScanEtControleAcces" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="061cb746-79f7-ad05-d06e-ef64d7964cb0">
+      <Execution id="da1cc065-bdf8-4a09-a815-303a6c2825d2" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsIntegration" name="ParcoursHttp_AchatPdfMailScanEtControleAcces" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsUnitaires.TableauDeBord_CalculeRemplissage(capacite: 100, vendus: 80, scannes: 40, taux: 80)" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="7bb95e71-dba2-b74a-6cb8-abc3ec04a85b">
+      <Execution id="4c16a748-fe2d-4c58-bbec-58e9cb5c4422" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsUnitaires" name="TableauDeBord_CalculeRemplissage" />
+    </UnitTest>
+    <UnitTest name="Billetterie.Tests.TestsUnitaires.TypeBillet_ValidePrixEtQuotas(prix: 0, quota: 10, maximum: 6, attendu: True)" storage="/workspace/scratch/6e9c6996b1b1/working/billetterie/billetterie.tests/bin/release/net8.0/billetterie.tests.dll" id="3a5b512f-601a-6773-96c3-8b86919c41e6">
+      <Execution id="b94930c3-d1e0-4251-9f05-3d555c0eab72" />
+      <TestMethod codeBase="/workspace/scratch/6e9c6996b1b1/working/Billetterie/Billetterie.Tests/bin/Release/net8.0/Billetterie.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Billetterie.Tests.TestsUnitaires" name="TypeBillet_ValidePrixEtQuotas" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="7bb95e71-dba2-b74a-6cb8-abc3ec04a85b" executionId="4c16a748-fe2d-4c58-bbec-58e9cb5c4422" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e57b0895-95ba-88bb-905b-0f874d8fbf7d" executionId="eb243d25-e1ec-46e3-8058-cf2741eb1e24" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="145ce1e8-6c83-ced0-1b20-356023f6ebfc" executionId="0139842a-72f5-4637-8f21-18b672761182" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7ab064e4-1318-0b09-60c5-19348abd1ed0" executionId="0112ae4e-b0bd-44b5-aaa7-70d339f4c3a0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2094c82a-b33d-5ebd-e1cb-3c3e7ba505a3" executionId="a077b45e-cc68-4c57-b56d-ee71e9b12036" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3285a087-4b9a-1644-6114-23c09fff8131" executionId="7fcac2be-6863-4eb0-a322-39bb95084c43" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ee0f13ac-c781-a2ff-da8c-6e0986e966f7" executionId="41a8b4b2-6fd4-41a9-b96b-9be12e37a50f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="061cb746-79f7-ad05-d06e-ef64d7964cb0" executionId="da1cc065-bdf8-4a09-a815-303a6c2825d2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eeb592d2-98a6-9505-0de5-7925a1314ffd" executionId="36a6a683-2594-4baf-8043-31a54eb00c6f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a5b512f-601a-6773-96c3-8b86919c41e6" executionId="b94930c3-d1e0-4251-9f05-3d555c0eab72" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="87dc7be2-9250-a881-4d6d-b1d2d73ddbba" executionId="9041dac5-8194-426d-ac15-f079b0953c9a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="403551d9-b973-0eec-1d5b-5b9a165d129a" executionId="ff11b0d2-2761-422d-b902-8965fdc1f585" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1d6b388-082f-3e0d-5049-a82b84dbef45" executionId="4b37bea2-a4db-4b5d-b8ff-1ffa156e0b64" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c7c00ff-b4bd-3d42-11f6-96ccece5256b" executionId="cb8c1d02-ab1c-45a5-b981-cbe5b71f8876" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="52e0677f-2d60-7c51-41ca-8aa61551404b" executionId="20ec92c1-93f2-4ba0-a220-d10a2a87424a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="03dc72ee-3705-52d8-ef4b-d7ed8c861065" executionId="f79d5b68-4ed7-415f-9b63-28c2e5e905f8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6958b63d-1db6-b301-e4b8-c7d446d481f1" executionId="61509586-1ef5-4f06-a657-fe5ad320d3b5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d2307ef0-e8fe-9819-3246-369e3ceebe9f" executionId="bde3cd59-729d-4170-a3bf-9d7c50f3ce7a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="33a4c729-d438-304b-cba6-b1735bc7cdcf" executionId="b6526e5c-652f-48d9-83bf-437433650e45" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="20bd1445-118d-ea3b-2e7c-12a27c683714" executionId="04f43fa5-a845-4d3b-bd16-a114af8f086c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fb9380d8-87a8-4b52-3c33-545c2edff4b8" executionId="64b5e8f4-d3ed-4252-b5e4-54676c86543f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="feacaa4b-9df6-850e-a400-8f46fb5acbda" executionId="7f638ee2-52ab-42c0-8e59-b9ca68901706" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="37409d2c-2bb2-bbe4-2d60-accde174761c" executionId="f30c44ae-0761-417f-ad31-ed0218d51506" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b2ada7ba-f64b-1dfe-f5a8-a4523b614e41" executionId="715acbf2-00a1-457c-b3bc-aac864927499" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="41ac8e13-2567-6952-b9d9-13ad2647f630" executionId="9ffb319d-8d28-43d5-aecd-2bc4d4adc2ba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="25" executed="25" passed="25" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.15)
+[xUnit.net 00:00:00.08]   Discovering: Billetterie.Tests
+[xUnit.net 00:00:00.13]   Discovered:  Billetterie.Tests
+[xUnit.net 00:00:00.13]   Starting:    Billetterie.Tests
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261218200824_InitialCreate'.
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (1ms) [Parameters=[@p6='?' (Size = 40), @p7='?' (DbType = Int32), @p8='?' (DbType = DateTime), @p9='?' (Size = 100), @p10='?' (DbType = Decimal), @p11='?' (Size = 100), @p12='?' (DbType = Int32), @p13='?' (DbType = Int32), @p14='?' (DbType = Int32), @p15='?' (Size = 4000), @p16='?' (DbType = DateTime), @p17='?' (Size = 256), @p18='?' (DbType = Boolean), @p19='?' (Size = 200)], CommandType='Text', CommandTimeout='15']
+      INSERT INTO `Billets` (`Code`, `CommandeId`, `DateUtilisation`, `NomParticipant`, `PrixPaye`, `ScannePar`, `Statut`, `TypeBilletId`)
+      VALUES (@p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13);
+      SELECT `Id`
+      FROM `Billets`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      INSERT INTO `EmailsSimules` (`CommandeId`, `CorpsHtml`, `DateEnvoi`, `Destinataire`, `EstLu`, `Sujet`)
+      VALUES (@p14, @p15, @p16, @p17, @p18, @p19);
+      SELECT `Id`
+      FROM `EmailsSimules`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+fail: Microsoft.EntityFrameworkCore.Database.Transaction[20205]
+      An error occurred using a transaction.
+fail: Microsoft.EntityFrameworkCore.Database.Transaction[20205]
+      An error occurred using a transaction.
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'Billetterie.Web.Data.ApplicationDbContext'.
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure()' to the 'UseMySql' call.
+       ---&gt; Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; MySqlConnector.MySqlException (0x80004005): Deadlock found when trying to get lock; try restarting transaction
+         at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 894
+         at MySqlConnector.Core.ResultSet.ReadResultSetHeaderAsync(IOBehavior ioBehavior) in /_/src/MySqlConnector/Core/ResultSet.cs:line 37
+         at MySqlConnector.MySqlDataReader.ActivateResultSet(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 130
+         at MySqlConnector.MySqlDataReader.InitAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, IDictionary`2 cachedProcedures, IMySqlCommand command, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 483
+         at MySqlConnector.Core.CommandExecutor.ExecuteReaderAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/CommandExecutor.cs:line 56
+         at MySqlConnector.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 357
+         at MySqlConnector.MySqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 350
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         --- End of inner exception stack trace ---
+         at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure()' to the 'UseMySql' call.
+       ---&gt; Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; MySqlConnector.MySqlException (0x80004005): Deadlock found when trying to get lock; try restarting transaction
+         at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 894
+         at MySqlConnector.Core.ResultSet.ReadResultSetHeaderAsync(IOBehavior ioBehavior) in /_/src/MySqlConnector/Core/ResultSet.cs:line 37
+         at MySqlConnector.MySqlDataReader.ActivateResultSet(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 130
+         at MySqlConnector.MySqlDataReader.InitAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, IDictionary`2 cachedProcedures, IMySqlCommand command, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 483
+         at MySqlConnector.Core.CommandExecutor.ExecuteReaderAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/CommandExecutor.cs:line 56
+         at MySqlConnector.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 357
+         at MySqlConnector.MySqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 350
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         --- End of inner exception stack trace ---
+         at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+[xUnit.net 00:00:07.84]   Finished:    Billetterie.Tests
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

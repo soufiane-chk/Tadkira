@@ -1,0 +1,43 @@
+@model InscriptionVM
+@{
+    ViewData["Title"] = "Créer un compte";
+}
+<div class="container">
+    <div class="auth-carte panneau shadow-sm">
+        <h1 class="h3 titre-page mb-1">Créer un compte</h1>
+        <p class="text-muted mb-4">Achetez vos billets ou vendez ceux de vos événements.</p>
+        <form asp-action="Inscription" method="post">
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+            <div class="mb-3">
+                <label asp-for="NomComplet" class="form-label"></label>
+                <input asp-for="NomComplet" class="form-control" autofocus />
+                <span asp-validation-for="NomComplet" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="username" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="row g-2 mb-3">
+                <div class="col-sm-6">
+                    <label asp-for="MotDePasse" class="form-label"></label>
+                    <input asp-for="MotDePasse" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="MotDePasse" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-6">
+                    <label asp-for="ConfirmerMotDePasse" class="form-label"></label>
+                    <input asp-for="ConfirmerMotDePasse" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmerMotDePasse" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="form-check encart mb-4 ps-5">
+                <input asp-for="EstOrganisateur" class="form-check-input" />
+                <label asp-for="EstOrganisateur" class="form-check-label"></label>
+            </div>
+            <button class="btn btn-primary w-100 btn-lg">Créer mon compte</button>
+        </form>
+        <p class="text-center mt-3 mb-0 small">Déjà inscrit ? <a asp-action="Connexion">Se connecter</a></p>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

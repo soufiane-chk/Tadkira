@@ -1,0 +1,35 @@
+@model List<Commande>
+@{
+    ViewData["Title"] = "Mes billets";
+    var aVenir = Model.Where(c => c.Billets.First().TypeBillet!.Evenement!.DateDebut >= DateTime.Now && c.Statut == StatutCommande.Payee).ToList();
+    var autres = Model.Except(aVenir).ToList();
+}
+<div class="container mt-4">
+    <h1 class="titre-page h2 mb-4">Mes billets</h1>
+
+    @if (Model.Count == 0)
+    {
+        <div class="vide panneau">
+            <i class="bi bi-ticket-perforated"></i>
+            Vous n'avez encore aucun billet.<br />
+            <a asp-controller="Evenements" asp-action="Index" class="btn btn-primary mt-3">Découvrir les événements</a>
+        </div>
+    }
+
+    @if (aVenir.Count > 0)
+    {
+        <h2 class="h5 fw-bold mb-3">À venir</h2>
+        @foreach (var c in aVenir)
+        {
+            <partial name="_Commande" model="c" />
+        }
+    }
+    @if (autres.Count > 0)
+    {
+        <h2 class="h5 fw-bold mb-3 mt-5 text-muted">Passés et annulés</h2>
+        @foreach (var c in autres)
+        {
+            <partial name="_Commande" model="c" />
+        }
+    }
+</div>
